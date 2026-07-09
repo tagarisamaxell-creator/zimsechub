@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zimsec Hub</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f5f5f5; }
+    .btn { padding: 15px 30px; font-size: 18px; background: #2e7d32; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    .btn:hover { background: #1b5e20; }
+    #status { margin-top: 20px; font-size: 16px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h1>Zimsec Hub 📚</h1>
+  <p>Join your class to get started</p>
+
+  <button class="btn" onclick="joinClass()">Join Class</button>
+  <p id="status"></p>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://pjrofekkvzgzaghwmfgc.supabase.co'
+    const SUPABASE_ANON_KEY = 'sb_publishable_R--4JDp44QWk9xDfW7PZQQ_PKZWDdBV'
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
+    async function joinClass() {
+      document.getElementById('status').innerText = 'Connecting...'
+
+      const { data, error } = await supabase
+        .from('students')
+        .insert([{ joined_at: new Date() }])
+
+      if (error) {
+        document.getElementById('status').innerText = 'Error: ' + error.message
+        console.log(error)
+      } else {
+        document.getElementById('status').innerText = 'Joined ✅'
+      }
+    }
+  </script>
+
+</body>
+</html>
