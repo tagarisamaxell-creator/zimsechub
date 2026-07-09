@@ -1,0 +1,2 @@
+# zimsechub
+Zimsechub school platform 
