@@ -3,43 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zimsec Hub</title>
-  <style>
-    body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f5f5f5; }
-    .btn { padding: 15px 30px; font-size: 18px; background: #2e7d32; color: white; border: none; border-radius: 8px; cursor: pointer; }
-    .btn:hover { background: #1b5e20; }
-    #status { margin-top: 20px; font-size: 16px; font-weight: bold; }
-  </style>
-</head>
-<body>
-
-  <h1>Zimsec Hub 📚</h1>
-  <p>Join your class to get started</p>
-
-  <button class="btn" onclick="joinClass()">Join Class</button>
-  <p id="status"></p>
-
+  <title>ZimSecHub - ZIMSEC Past Papers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SUPABASE_URL = 'https://pjrofekkvzgzaghwmfgc.supabase.co'
-    const SUPABASE_ANON_KEY = 'sb_publishable_R--4JDp44QWk9xDfW7PZQQ_PKZWDdBV'
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+</head>
+<body class="bg-gray-50">
+  <div class="max-w-4xl mx-auto p-6">
+    <h1 class="text-3xl font-bold text-center mb-6">ZimSecHub 📚</h1>
+    <p class="text-center text-gray-600 mb-8">Free ZIMSEC Past Papers</p>
+    
+    <div class="bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-semibold mb-4">Join a Class</h2>
+      <input id="name" type="text" placeholder="Your Name" class="border p-2 w-full mb-3 rounded">
+      <input id="class" type="text" placeholder="Form 4, Form 3, etc" class="border p-2 w-full mb-3 rounded">
+      <button onclick="joinClass()" class="bg-blue-600 text-white px-4 py-2 rounded w-full">Join Class</button>
+      <p id="msg" class="mt-3 text-green-600"></p>
+    </div>
+  </div>
 
-    async function joinClass() {
-      document.getElementById('status').innerText = 'Connecting...'
+<script>
+  // YOUR SUPABASE KEYS
+  const SUPABASE_URL = 'https://pjrofekkvgzgaghwmfgc.supabase.co'
+  const SUPABASE_ANON_KEY = 'sb_publishable_R--4JDp44QWk9xDfW7PZQQ_PKZWDdBV'
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
 
-      const { data, error } = await supabase
-        .from('students')
-        .insert([{ joined_at: new Date() }])
-
-      if (error) {
-        document.getElementById('status').innerText = 'Error: ' + error.message
-        console.log(error)
-      } else {
-        document.getElementById('status').innerText = 'Joined ✅'
-      }
+  async function joinClass() {
+    const name = document.getElementById('name').value
+    const className = document.getElementById('class').value
+    
+    if(!name || !className) {
+      alert('Please fill both fields')
+      return
     }
-  </script>
 
+    const { data, error } = await supabase
+      .from('students')
+      .insert([{ name: name, class: className }])
+
+    if(error) {
+      alert('Error: ' + error.message)
+    } else {
+      document.getElementById('msg').innerText = 'Joined successfully! ✅'
+      document.getElementById('name').value = ''
+      document.getElementById('class').value = ''
+    }
+  }
+</script>
 </body>
 </html>
